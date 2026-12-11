@@ -1,0 +1,10 @@
+# 核心依赖（全平台通用）
+playwright>=1.40,<2
+requests>=2.28,<3
+parsel>=1.9,<2
+pystray>=0.19,<1
+Pillow>=9.0,<12
+
+# 仅 Windows 需要：用于创建桌面快捷方式（create_shortcut）。
+# Linux/macOS 会自动跳过该依赖，pip install -r requirements.txt 不再失败。
+pywin32>=306; sys_platform == "win32"
