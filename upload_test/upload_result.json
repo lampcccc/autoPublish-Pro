@@ -1,0 +1,320 @@
+{
+  "platform": "飞卢",
+  "novel": "我在乱世刷海克斯",
+  "site_url": "https://author.faloo.com/index2020.aspx",
+  "mode": "立刻发布",
+  "chapters": [
+    {
+      "chapter": 1,
+      "detected_title": "这个宗主嘴真脏",
+      "title_filled": "第001章 这个宗主嘴真脏",
+      "content_chars": 3718,
+      "content_preview": " 临风城，夕阳下。 　　一身麻衣的林烬正神情恍惚的望向不远处城门口，那里有个叫「超神宗」的宗门，正在广收弟子，一个自称是外门长老的胖乎乎男人，手里正举着一个木质",
+      "ops": [
+        {
+          "op": "wait_for",
+          "target": "selector:#nodeForm select"
+        },
+        {
+          "op": "select_option",
+          "target": "selector:#nodeForm select",
+          "value": "2"
+        },
+        {
+          "op": "wait_for",
+          "target": "标题输入框"
+        },
+        {
+          "op": "fill",
+          "target": "标题输入框",
+          "value": "第001章 这个宗主嘴真脏"
+        },
+        {
+          "op": "wait_for",
+          "target": "正文占位框"
+        },
+        {
+          "op": "fill",
+          "target": "正文占位框",
+          "value": "\n临风城，夕阳下。\n　　一身麻衣的林烬正神情恍惚的望向不远处城门口，那里有个叫「超神宗」的宗门，正在广收弟子，一个自称是"
+        },
+        {
+          "op": "wait_for",
+          "target": "按钮:添加小说章节"
+        },
+        {
+          "op": "click",
+          "target": "按钮:添加小说章节"
+        },
+        {
+          "op": "wait",
+          "ms": 1200
+        },
+        {
+          "op": "wait_for",
+          "target": "按钮:继续添新"
+        },
+        {
+          "op": "click",
+          "target": "按钮:继续添新"
+        },
+        {
+          "op": "wait",
+          "ms": 1200
+        }
+      ],
+      "success": true
+    },
+    {
+      "chapter": 2,
+      "detected_title": "无限刷新",
+      "title_filled": "第002章 无限刷新",
+      "content_chars": 2341,
+      "content_preview": " 林烬照做。 　　起初是一片黑暗，他沉下心，努力在那片黑暗中寻找，不知过了多久，黑暗中好像有一缕亮光出现，他用力凝视，只见那亮光愈来愈远，紧接着亮光突然炸开，那",
+      "ops": [
+        {
+          "op": "wait_for",
+          "target": "selector:#nodeForm select"
+        },
+        {
+          "op": "select_option",
+          "target": "selector:#nodeForm select",
+          "value": "2"
+        },
+        {
+          "op": "wait_for",
+          "target": "标题输入框"
+        },
+        {
+          "op": "fill",
+          "target": "标题输入框",
+          "value": "第002章 无限刷新"
+        },
+        {
+          "op": "wait_for",
+          "target": "正文占位框"
+        },
+        {
+          "op": "fill",
+          "target": "正文占位框",
+          "value": "\n林烬照做。\n　　起初是一片黑暗，他沉下心，努力在那片黑暗中寻找，不知过了多久，黑暗中好像有一缕亮光出现，他用力凝视，只"
+        },
+        {
+          "op": "wait_for",
+          "target": "按钮:添加小说章节"
+        },
+        {
+          "op": "click",
+          "target": "按钮:添加小说章节"
+        },
+        {
+          "op": "wait",
+          "ms": 1200
+        },
+        {
+          "op": "wait_for",
+          "target": "按钮:继续添新"
+        },
+        {
+          "op": "click",
+          "target": "按钮:继续添新"
+        },
+        {
+          "op": "wait",
+          "ms": 1200
+        }
+      ],
+      "success": true
+    },
+    {
+      "chapter": 3,
+      "detected_title": "血色竹林，三选一",
+      "title_filled": "第003章 血色竹林，三选一",
+      "content_chars": 2794,
+      "content_preview": " “血色竹林？”朱大用的脸皱成一团，“这秘境邪门得很。” 　　“怎么邪门？” 　　“死人多。”朱大用言简意赅，“去年开过一次，进去二十多个修士，活着出来的只有两",
+      "ops": [
+        {
+          "op": "wait_for",
+          "target": "selector:#nodeForm select"
+        },
+        {
+          "op": "select_option",
+          "target": "selector:#nodeForm select",
+          "value": "2"
+        },
+        {
+          "op": "wait_for",
+          "target": "标题输入框"
+        },
+        {
+          "op": "fill",
+          "target": "标题输入框",
+          "value": "第003章 血色竹林，三选一"
+        },
+        {
+          "op": "wait_for",
+          "target": "正文占位框"
+        },
+        {
+          "op": "fill",
+          "target": "正文占位框",
+          "value": "\n“血色竹林？”朱大用的脸皱成一团，“这秘境邪门得很。”\n　　“怎么邪门？”\n　　“死人多。”朱大用言简意赅，“去年开过"
+        },
+        {
+          "op": "wait_for",
+          "target": "按钮:添加小说章节"
+        },
+        {
+          "op": "click",
+          "target": "按钮:添加小说章节"
+        },
+        {
+          "op": "wait",
+          "ms": 1200
+        },
+        {
+          "op": "wait_for",
+          "target": "按钮:继续添新"
+        },
+        {
+          "op": "click",
+          "target": "按钮:继续添新"
+        },
+        {
+          "op": "wait",
+          "ms": 1200
+        }
+      ],
+      "success": true
+    },
+    {
+      "chapter": 4,
+      "detected_title": "一米八三，从砍树开始",
+      "title_filled": "第004章 一米八三，从砍树开始",
+      "content_chars": 2244,
+      "content_preview": " 血雾里的第一件事，是砍树。 　　林烬发现，这里的铁甲蜥和铁木其实没什么区别。 　　都是硬，都得找准一个点，一下一下地凿。 　　他砍了三十天柴。 　　今天，他砍",
+      "ops": [
+        {
+          "op": "wait_for",
+          "target": "selector:#nodeForm select"
+        },
+        {
+          "op": "select_option",
+          "target": "selector:#nodeForm select",
+          "value": "2"
+        },
+        {
+          "op": "wait_for",
+          "target": "标题输入框"
+        },
+        {
+          "op": "fill",
+          "target": "标题输入框",
+          "value": "第004章 一米八三，从砍树开始"
+        },
+        {
+          "op": "wait_for",
+          "target": "正文占位框"
+        },
+        {
+          "op": "fill",
+          "target": "正文占位框",
+          "value": "\n血雾里的第一件事，是砍树。\n　　林烬发现，这里的铁甲蜥和铁木其实没什么区别。\n　　都是硬，都得找准一个点，一下一下地凿"
+        },
+        {
+          "op": "wait_for",
+          "target": "按钮:添加小说章节"
+        },
+        {
+          "op": "click",
+          "target": "按钮:添加小说章节"
+        },
+        {
+          "op": "wait",
+          "ms": 1200
+        },
+        {
+          "op": "wait_for",
+          "target": "按钮:继续添新"
+        },
+        {
+          "op": "click",
+          "target": "按钮:继续添新"
+        },
+        {
+          "op": "wait",
+          "ms": 1200
+        }
+      ],
+      "success": true
+    },
+    {
+      "chapter": 5,
+      "detected_title": "白板？我偏要选最废的那枚",
+      "title_filled": "第005章 白板？我偏要选最废的那枚",
+      "content_chars": 2032,
+      "content_preview": " 朱大用说到做到。 　　他真的拖住了三息。 　　虽然方式是—— 　　他冲到铁甲蜥王面前，一把抱住它的脑袋，然后开始背诵超神宗的宗训。 　　\"我不怕！我不怕！我炼",
+      "ops": [
+        {
+          "op": "wait_for",
+          "target": "selector:#nodeForm select"
+        },
+        {
+          "op": "select_option",
+          "target": "selector:#nodeForm select",
+          "value": "2"
+        },
+        {
+          "op": "wait_for",
+          "target": "标题输入框"
+        },
+        {
+          "op": "fill",
+          "target": "标题输入框",
+          "value": "第005章 白板？我偏要选最废的那枚"
+        },
+        {
+          "op": "wait_for",
+          "target": "正文占位框"
+        },
+        {
+          "op": "fill",
+          "target": "正文占位框",
+          "value": "\n朱大用说到做到。\n　　他真的拖住了三息。\n　　虽然方式是——\n　　他冲到铁甲蜥王面前，一把抱住它的脑袋，然后开始背诵超"
+        },
+        {
+          "op": "wait_for",
+          "target": "按钮:添加小说章节"
+        },
+        {
+          "op": "click",
+          "target": "按钮:添加小说章节"
+        },
+        {
+          "op": "wait",
+          "ms": 1200
+        },
+        {
+          "op": "wait_for",
+          "target": "按钮:继续添新"
+        },
+        {
+          "op": "click",
+          "target": "按钮:继续添新"
+        },
+        {
+          "op": "wait",
+          "ms": 1200
+        }
+      ],
+      "success": true
+    }
+  ],
+  "all_success": true,
+  "total_chapters": 5,
+  "login_redirect_check": {
+    "login_url_detected": true,
+    "backend_url_accepted": true
+  },
+  "note": "本地模拟：真实 publish_single_chapter 逻辑 + 真实章节文件 + Mock DOM；未登录、未联网、未写入平台。"
+}
