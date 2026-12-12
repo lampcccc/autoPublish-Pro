@@ -201,6 +201,50 @@ check("导航到飞卢后台", any(c[0] == "goto" and c[1] == url for c in final
 check("两章均执行添加（x2）", sum(1 for c in pub_rec.calls if c[0] == "click" and c[1] == "按钮:添加小说章节") == 2)
 check("发布结束关闭浏览器", ("browser_close",) in final_calls)
 
+# ---------------------------------------------------------------------------
+# 6) 登录态预检与当前平台环境适配（MCP 实测发现）
+#    author.faloo.com 未登录 -> u.faloo.com/Regist/Login.aspx?backUrl=...
+# ---------------------------------------------------------------------------
+print("\n=== 6. 登录态预检与平台适配 ===")
+# 6a) 直接测 browser 模块纯函数（无需 Playwright）
+import novel_publisher.browser as browser_mod
+check("识别飞卢统一登录域为登录跳转",
+      browser_mod.is_login_redirect("https://u.faloo.com/Regist/Login.aspx?backUrl=http%3a%2f%2fauthor.faloo.com"))
+check("识别带 /login 的登录页", browser_mod.is_login_redirect("https://example.com/login?next=/x"))
+check("后台正常页不被误判为登录页",
+      not browser_mod.is_login_redirect("https://author.faloo.com/index2020.aspx"))
+# 6b) assert_logged_in 在登录页抛错、在正常页通过
+class _LoginPage:
+    url = "https://u.faloo.com/Regist/Login.aspx?backUrl=http%3a%2f%2fauthor.faloo.com/index2020.aspx"
+class _NormalPage:
+    url = "https://author.faloo.com/index2020.aspx"
+try:
+    browser_mod.assert_logged_in(_LoginPage(), "飞卢")
+    raised = False
+except browser_mod.LoginStateError as e:
+    raised = "auth.json" in str(e)
+check("登录页触发 LoginStateError 并提示重新登录", raised)
+try:
+    browser_mod.assert_logged_in(_NormalPage(), "飞卢")
+    check("后台正常页通过登录校验", True)
+except Exception:
+    check("后台正常页通过登录校验", False)
+# 6c) UA 已对齐当前 Chromium 160
+check("UA 对齐 Chromium 160", "Chrome/160" in browser_mod.DEFAULT_USER_AGENT)
+# 6d) 飞卢 run_publish 在登录跳转时中止（不继续操作选择器）
+class LoginRedirectPage(FullPage):
+    url = "https://u.faloo.com/Regist/Login.aspx"
+final_calls2 = []
+class _LCtx(MockCtx):
+    def new_page(self): return LoginRedirectPage(Recorder(), title="测试书")
+orig_open2 = mod.open_browser
+orig_sync2 = mod.sync_playwright
+mod.open_browser = lambda *a, **k: (MockBrowser(), _LCtx())
+mod.sync_playwright = lambda: PWCM()
+result2 = mod.run_publish(state)
+mod.open_browser, mod.sync_playwright = orig_open2, orig_sync2
+check("登录跳转时发布中止返回失败", result2 is False)
+
 print("\n" + "=" * 56)
 print(f"结果：通过 {len(PASS)} / 失败 {len(FAIL)}")
 if FAIL: print("失败项：", FAIL)

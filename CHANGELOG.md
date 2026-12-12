@@ -1,5 +1,12 @@
 # 更新日志
 
+## v2.4.1-pro（当前平台环境适配）
+
+- 登录态预检：通过 REA MCP 浏览器场景实测，飞卢作者后台 `author.faloo.com/index2020.aspx` 未登录时会 302 跳转到统一登录域 `u.faloo.com/Regist/Login.aspx?backUrl=...`（表单为 用户ID / 密码 / 验证码，另有微信/QQ 登录）。新增 `browser.is_login_redirect()` / `assert_logged_in()` / `LoginStateError`，飞卢发布在导航后立即校验会话，落在登录页即中止并提示重新扫码登录，避免把选择器作用在登录页上产生误导性失败
+- 浏览器启动健壮性：`custom_browser_path` 留空时正确回退到 Playwright 自带 Chromium（原先传空串会启动失败）；`auth.json` 缺失时给出明确指引而非底层文件错误
+- 指纹对齐：默认 UA 从 Chrome/120 更新为 Chrome/160，与本项目随附的 Chromium 160 一致，降低版本指纹差异带来的风控概率
+- 测试：tests/test_feilu_publish.py 从 20 项扩充到 27 项，新增登录跳转识别、正常页放行、异常提示、UA 对齐、登录跳转中止发布等用例，全部通过
+
 ## v2.4.0-pro（本 fork 首个版本）
 
 - 跨平台：browser_detector.py 的 `winreg` 改为 Windows 惰性导入，新增 Linux/macOS 的 PATH / 默认路径 / Playwright 缓存探测；requirements.txt 将 pywin32 改为 `sys_platform == "win32"` 条件依赖，全平台可 `pip install -r`

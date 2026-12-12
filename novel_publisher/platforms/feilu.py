@@ -16,7 +16,7 @@ import traceback
 
 from playwright.sync_api import sync_playwright, Page, BrowserContext, TimeoutError as PWTimeout
 
-from novel_publisher.browser import open_browser
+from novel_publisher.browser import open_browser, assert_logged_in, LoginStateError
 from novel_publisher.flow import AUTH_FILE
 
 # 默认参数，可被 config.ini [Feilu] 覆盖（见 _feilu_options）
@@ -172,6 +172,14 @@ def run_publish(state) -> bool:
         try:
             print("导航到飞卢作者后台...")
             page.goto(site_url, timeout=60000, wait_until="domcontentloaded")
+            try:
+                page.wait_for_load_state("networkidle", timeout=8000)
+            except Exception:
+                pass  # 后台长轮询可能使 networkidle 超时，不影响后续判断
+
+            # 登录态预检：author.faloo.com 未登录会跳转到 u.faloo.com/Regist/Login.aspx。
+            # 在此立即识别并中止，避免把选择器作用在登录页上产生误导性失败。
+            assert_logged_in(page, "飞卢")
 
             # 关闭可能的浮窗（多候选，非致命）
             for sel in [
@@ -250,6 +258,13 @@ def run_publish(state) -> bool:
                 print("\n所有章节发布完毕！")
                 return True
             print("\n有章节发布失败，已停止发布后续章节。")
+            return False
+        except LoginStateError as e:
+            print(f"\n[登录态校验失败] {e}")
+            try:
+                browser.close()
+            except Exception:
+                pass
             return False
         except Exception as e:  # noqa: BLE001
             traceback.print_exc()

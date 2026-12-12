@@ -60,7 +60,7 @@ from novel_publisher.updater import check_update_async, apply_update
 CONFIG_FILE = r'config.ini'
 AUTH_FILE = r'auth.json'
 
-VERSION = 'v2.4.0-pro'
+VERSION = 'v2.4.1-pro'
 
 class NovelPublisherApp(tk.Tk):
     def __init__(self):
